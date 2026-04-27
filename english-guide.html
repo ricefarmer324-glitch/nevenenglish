@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literary Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2230;
+    --border: rgba(255,255,255,0.07);
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --accent-blue: #58a6ff;
+    --accent-teal: #39d353;
+    --accent-purple: #bc8cff;
+    --accent-amber: #e3b341;
+    --accent-rose: #f85149;
+    --radius: 12px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(13,17,23,0.85);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 60px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .header-inner::-webkit-scrollbar { display: none; }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+  }
+  .logo span { color: var(--accent-blue); }
+
+  .nav-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .nav-pill {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .nav-pill:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .nav-pill.active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #0d1117;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 4rem 2rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* BOOK PAGE */
+  .book-page { display: none; }
+  .book-page.active { display: block; }
+
+  /* BOOK HERO */
+  .book-hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 2rem;
+    padding: 1.75rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .book-icon {
+    width: 64px;
+    height: 84px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .book-meta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .book-meta .author {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .book-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    border: 1px solid;
+    font-weight: 500;
+  }
+
+  /* TAB SYSTEM */
+  .tab-bar {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 0.65rem 1.2rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s ease;
+    border-radius: 6px 6px 0 0;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent-blue); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* CONTENT CARD */
+  .content-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s ease;
+  }
+  .content-card:hover { border-color: rgba(255,255,255,0.14); }
+
+  .content-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+  }
+
+  .content-card p {
+    color: #a8b4c0;
+    font-size: 0.93rem;
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+  }
+  .content-card p:last-child { margin-bottom: 0; }
+
+  /* CHARACTER GRID */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .char-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+  .char-card:hover {
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .char-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .char-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .char-role {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+
+  .char-desc {
+    font-size: 0.84rem;
+    color: #8a9ab0;
+    line-height: 1.65;
+  }
+
+  /* HOME VIEW */
+  #home-view { display: block; }
+  #home-view.hidden { display: none; }
+
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .book-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .book-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+  .book-card:hover { border-color: rgba(255,255,255,0.14); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .book-card:hover::before { transform: scaleX(1); }
+
+  .book-card-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+  .book-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .book-card .bc-author {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .book-card p {
+    font-size: 0.85rem;
+    color: #7d8a96;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bc-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.2s, gap 0.2s;
+  }
+  .book-card:hover .bc-arrow { color: var(--text); gap: 0.5rem; }
+
+  .back-btn {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  /* Divider */
+  .section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Callout */
+  .callout {
+    border-left: 3px solid var(--accent-blue);
+    background: rgba(88,166,255,0.06);
+    border-radius: 0 8px 8px 0;
+    padding: 0.9rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+    color: #a8c2e0;
+    font-style: italic;
+  }
+
+  @media (max-width: 640px) {
+    .book-hero { grid-template-columns: 1fr; }
+    .book-icon { width: 48px; height: 64px; font-size: 1.5rem; }
+    .main { padding: 1rem; }
+    .hero { padding: 2rem 1rem 1rem; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .book-page.active, #home-view:not(.hidden) {
+    animation: fadeUp 0.3s ease forwards;
+  }
+
+  .highlight { color: var(--accent-blue); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Lit<span>Guide</span></div>
+    <div class="nav-pills" id="nav-pills">
+      <button class="nav-pill active" onclick="showHome()">All Books</button>
+      <button class="nav-pill" onclick="showBook('poet-x')">The Poet X</button>
+      <button class="nav-pill" onclick="showBook('gatsby')">The Great Gatsby</button>
+      <button class="nav-pill" onclick="showBook('born-a-crime')">Born a Crime</button>
+      <button class="nav-pill" onclick="showBook('alchemist')">The Alchemist</button>
+      <button class="nav-pill" onclick="showBook('midsummer')">Midsummer Night's Dream</button>
+    </div>
+  </div>
+</header>
+
+<!-- HOME VIEW -->
+<div id="home-view">
+  <div class="hero">
+    <h1>Your Literary<br>Study Guide</h1>
+    <p>Summaries, analyses, and character breakdowns for five essential works of literature.</p>
+  </div>
+  <div class="main">
+    <div class="section-label">Select a Work</div>
+    <div class="book-grid">
+      <div class="book-card" style="--accent:#58a6ff" onclick="showBook('poet-x')">
+        <div class="book-card-icon">📖</div>
+        <h3>The Poet X</h3>
+        <div class="bc-author">Elizabeth Acevedo</div>
+        <p>A fifteen-year-old Dominican American girl finds her voice through poetry while navigating faith, family expectations, and first love in Brooklyn.</p>
+        <div class="bc-arrow">Explore →</div>
+      </div>
+      <div class="book-card" style="--accent:#e3b341" onclick="showBook('gatsby')">
+        <div class="book-card-icon">🥂</div>
+        <h3>The Great Gatsby</h3>
+        <div class="bc-author">F. Scott Fitzgerald</div>
+        <p>Jay Gatsby's obsessive pursuit of wealth and the woman he loves exposes the hollow promises of the American Dream in Jazz Age New York.</p>
+        <div class="bc-arrow">Explore →</div>
+      </div>
+      <div class="book-card" style="--accent:#39d353" onclick="showBook('born-a-crime')">
+        <div class="book-card-icon">🌍</div>
+        <h3>Born a Crime</h3>
+        <div class="bc-author">Trevor Noah</div>
+        <p>A comedian's memoir of growing up mixed-race in apartheid South Africa, blending wit and heartbreak to illuminate systemic racism and resilience.</p>
+        <div class="bc-arrow">Explore →</div>
+      </div>
+      <div class="book-card" style="--accent:#bc8cff" onclick="showBook('alchemist')">
+        <div class="book-card-icon">🏜️</div>
+        <h3>The Alchemist</h3>
+        <div class="bc-author">Paulo Coelho</div>
+        <p>A shepherd boy's quest for treasure becomes a spiritual journey across continents, teaching him to read omens and follow his Personal Legend.</p>
+        <div class="bc-arrow">Explore →</div>
+      </div>
+      <div class="book-card" style="--accent:#f85149" onclick="showBook('midsummer')">
+        <div class="book-card-icon">🌙</div>
+        <h3>A Midsummer Night's Dream</h3>
+        <div class="bc-author">William Shakespeare</div>
+        <p>In an enchanted forest, fairies meddle in the loves of Athenian youth, turning desire, jealousy, and magic into a dreamy comedy of errors.</p>
+        <div class="bc-arrow">Explore →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POET X -->
+<div class="book-page" id="page-poet-x">
+  <div class="main">
+    <button class="back-btn" onclick="showHome()">← All Books</button>
+    <div class="book-hero">
+      <div class="book-icon" style="background:rgba(88,166,255,0.12); color:#58a6ff;">📖</div>
+      <div class="book-meta">
+        <h2>The Poet X</h2>
+        <div class="author">Elizabeth Acevedo · Novel in Verse · Young Adult</div>
+        <div class="book-tags">
+          <span class="tag" style="color:#58a6ff;border-color:rgba(88,166,255,0.3)">Identity</span>
+          <span class="tag" style="color:#bc8cff;border-color:rgba(188,140,255,0.3)">Religion</span>
+          <span class="tag" style="color:#39d353;border-color:rgba(57,211,83,0.3)">Coming of Age</span>
+          <span class="tag" style="color:#e3b341;border-color:rgba(227,179,65,0.3)">Family</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'poet-x','summary')">Summary</button>
+      <button class="tab-btn" onclick="switchTab(this,'poet-x','analysis')">Analysis</button>
+      <button class="tab-btn" onclick="switchTab(this,'poet-x','characters')">Characters</button>
+    </div>
+
+    <div class="tab-panel active" id="poet-x-summary">
+      <div class="content-card">
+        <h3>📍 Setting & Opening</h3>
+        <p>Xiomara is a fifteen-year-old Dominican American beginning tenth grade in Brooklyn. Her tall, curvy body attracts unwanted sexual attention—which her mother Mami blames on Xiomara herself. The household includes Mami, Papi, and her twin brother Xavier (Twin).</p>
+      </div>
+      <div class="content-card">
+        <h3>⛪ Faith & Confirmation</h3>
+        <p>Mami enrolls Xiomara in Catholic confirmation class with Father Sean. Xiomara questions the faith's patriarchal structure, finding the Church's blame placed on women—Eve, Delilah, Lot's wife—unjust. She ultimately refuses to take communion, citing inauthenticity, which deeply angers Mami.</p>
+      </div>
+      <div class="content-card">
+        <h3>✍️ Poetry & School</h3>
+        <p>English teacher Ms. Galiano inspires Xiomara and urges her to join poetry club. Xiomara writes uncensored rough drafts about family secrets, but submits sanitized versions. When paired with Aman as a lab partner, a romance develops. They meet in secret at the smoke park, hold hands, and eventually kiss.</p>
+        <div class="callout">Twin is secretly texting a boy Xiomara suspects is his boyfriend—a secret both siblings keep from their parents.</div>
+      </div>
+      <div class="content-card">
+        <h3>🔥 Climax & Conflict</h3>
+        <p>Mami spots Xiomara and Aman kissing on the train, drags her home, forces her to kneel on uncooked rice, and beats her while calling her a whore. Papi does not intervene. The next day, a classmate gropes Xiomara; when Aman fails to defend her, she cuts him off entirely.</p>
+        <p>Father Sean tells Mami that Xiomara is not ready for confirmation, freeing her to attend poetry club. She performs at an open mic slam and wants to continue. Over winter break she fills a new notebook with poems.</p>
+      </div>
+      <div class="content-card">
+        <h3>📓 Burning of the Notebook</h3>
+        <p>Mami finds and reads Xiomara's notebook, then burns it while praying aloud. Xiomara defiantly recites her poems over Mami's prayers, declaring she cannot be changed by force. She flees to Aman's apartment, where they nearly have sex before she asks him to stop—and he respectfully comforts her instead.</p>
+      </div>
+      <div class="content-card">
+        <h3>🕊️ Resolution</h3>
+        <p>Ms. Galiano confronts Xiomara at school; she reveals everything. She seeks Father Sean's help, and he counsels the family. They begin therapy; Papi finally speaks up and listens. Xiomara performs at a major poetry slam attended by her entire world—including Mami and Papi. The novel ends with both worlds coming together over beans, rice, and pizza.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="poet-x-analysis">
+      <div class="content-card">
+        <h3>🎭 Central Themes: Identity & Expression</h3>
+        <p>The novel's dual pillars are identity and voice. Xiomara's journal of poetry represents the self she cannot show Mami—a parallel, private "Bible." Mami's act of burning the notebook is an attempt to destroy Xiomara's internal world, but Xiomara's act of reciting the poems aloud proves that identity cannot be burned away.</p>
+      </div>
+      <div class="content-card">
+        <h3>⛪ Religion as Control</h3>
+        <p>Xiomara's engagement with Catholicism is shaped by the word <span class="highlight">volition</span>—Father Sean's insistence that faith must be freely chosen. Ironically, Mami offers no free choice. The church's patriarchal assignment of blame to women (Eve, Delilah) mirrors Mami's assignment of blame to Xiomara for the attention her body attracts. Father Sean ultimately becomes a surprising ally, recognizing Xiomara cannot be forced into confirmation.</p>
+      </div>
+      <div class="content-card">
+        <h3>💪 Self-Advocacy & Lingering Insecurity</h3>
+        <p>When Aman fails to defend Xiomara from a groping classmate, she defends herself—but the episode also reveals that she still doubts she is worth defending by others. Her rigidity in cutting off Aman mirrors Mami's own inability to see complexity in people, suggesting Xiomara has internalized some of her mother's traits even while resisting them.</p>
+      </div>
+      <div class="content-card">
+        <h3>🌱 Transformation Arc</h3>
+        <p>The novel's key turning point is Xiomara's decision to accept help from others—Ms. Galiano, Father Sean, Caridad, Twin. Previously she believed she alone could defend herself. After the notebook burning, with her hidden self exposed, she releases her burdens by sharing them. The broken-and-repaired baby bracelet at the novel's end symbolizes a relationship with Mami that may never be perfect but can be mended.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="poet-x-characters">
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(88,166,255,0.15);color:#58a6ff;">✍️</div>
+          <div class="char-name">Xiomara Batista</div>
+          <div class="char-role">Protagonist</div>
+          <div class="char-desc">A fiercely intelligent, physically mature fifteen-year-old who channels her inner life into secret poetry. Her journey is one of self-discovery and learning to claim her own identity against her mother's control.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(248,81,73,0.15);color:#f85149;">🙏</div>
+          <div class="char-name">Mami</div>
+          <div class="char-role">Mother / Antagonist</div>
+          <div class="char-desc">A devout Catholic who wanted to be a nun before an arranged marriage. She projects her desire for purity onto Xiomara and wields faith as a tool of control, unable to see her daughter's authentic self.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(227,179,65,0.15);color:#e3b341;">💛</div>
+          <div class="char-name">Twin (Xavier)</div>
+          <div class="char-role">Brother</div>
+          <div class="char-desc">Xiomara's twin who is secretly gay and in a relationship his parents would not accept. He and Xiomara share the bond of keeping each other's secrets and protecting each other.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(57,211,83,0.15);color:#39d353;">📚</div>
+          <div class="char-name">Ms. Galiano</div>
+          <div class="char-role">English Teacher / Mentor</div>
+          <div class="char-desc">A demanding but inspiring teacher who recognizes Xiomara's gift and introduces her to slam poetry. She becomes a key adult ally and the first person Xiomara fully confides in.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(188,140,255,0.15);color:#bc8cff;">💜</div>
+          <div class="char-name">Aman</div>
+          <div class="char-role">Love Interest</div>
+          <div class="char-desc">Xiomara's lab partner and first boyfriend. Patient and kind, he listens to her poetry and respects her limits—though his failure to defend her from harassment temporarily ends their relationship.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(88,166,255,0.15);color:#58a6ff;">⛪</div>
+          <div class="char-name">Father Sean</div>
+          <div class="char-role">Priest / Unexpected Ally</div>
+          <div class="char-desc">The confirmation class priest whose concept of volition sparks Xiomara's questioning. Though she disagrees with his theology, she recognizes his objectivity and kindness when he helps counsel her family.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GREAT GATSBY -->
+<div class="book-page" id="page-gatsby">
+  <div class="main">
+    <button class="back-btn" onclick="showHome()">← All Books</button>
+    <div class="book-hero">
+      <div class="book-icon" style="background:rgba(227,179,65,0.12); color:#e3b341;">🥂</div>
+      <div class="book-meta">
+        <h2>The Great Gatsby</h2>
+        <div class="author">F. Scott Fitzgerald · Novel · 1925</div>
+        <div class="book-tags">
+          <span class="tag" style="color:#e3b341;border-color:rgba(227,179,65,0.3)">American Dream</span>
+          <span class="tag" style="color:#f85149;border-color:rgba(248,81,73,0.3)">Wealth & Class</span>
+          <span class="tag" style="color:#bc8cff;border-color:rgba(188,140,255,0.3)">Obsession</span>
+          <span class="tag" style="color:#58a6ff;border-color:rgba(88,166,255,0.3)">Time & Memory</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'gatsby','summary')">Summary</button>
+      <button class="tab-btn" onclick="switchTab(this,'gatsby','analysis')">Analysis</button>
+      <button class="tab-btn" onclick="switchTab(this,'gatsby','characters')">Characters</button>
+    </div>
+
+    <div class="tab-panel active" id="gatsby-summary">
+      <div class="content-card">
+        <h3>🏠 Setting & Setup</h3>
+        <p>Nick Carraway moves to West Egg, Long Island in summer 1922. His neighbor is the mysterious, extravagant Jay Gatsby. Nick reconnects with his cousin Daisy Buchanan and her brutish husband Tom, and begins a relationship with Jordan Baker. He learns Tom has a mistress, Myrtle Wilson, living in the "valley of ashes."</p>
+      </div>
+      <div class="content-card">
+        <h3>🎉 Gatsby's Parties & Secret</h3>
+        <p>Nick is invited to one of Gatsby's legendary parties and meets Gatsby himself—young, charming, mysterious. Through Jordan, Nick learns Gatsby loved Daisy in Louisville in 1917 and has spent years building his fortune and throwing parties purely to impress her. The green light across the bay is his nightly vigil.</p>
+      </div>
+      <div class="content-card">
+        <h3>💚 The Reunion</h3>
+        <p>Nick arranges a tea between Gatsby and Daisy without telling her Gatsby will be present. After an awkward start, they rekindle their love and begin an affair. Tom quickly grows suspicious after a luncheon reveals Gatsby's undisguised passion for Daisy.</p>
+      </div>
+      <div class="content-card">
+        <h3>⚡ Confrontation</h3>
+        <p>In a Plaza Hotel suite, Tom confronts Gatsby, exposing him as a bootlegger. Daisy's allegiance returns to Tom. Driving back to Long Island, Daisy (in Gatsby's car) strikes and kills Myrtle Wilson. Gatsby agrees to take the blame.</p>
+        <div class="callout">Tom tells Myrtle's husband George that Gatsby was driving—setting the fatal chain of events in motion.</div>
+      </div>
+      <div class="content-card">
+        <h3>💀 Deaths & Aftermath</h3>
+        <p>George Wilson shoots Gatsby dead in his pool, then kills himself. Gatsby dies waiting for a phone call from Daisy that never comes. Nick organizes a sparse funeral—none of the party guests attend. Daisy and Tom leave town without a word. Nick ends his relationship with Jordan and returns to the Midwest, disillusioned.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="gatsby-analysis">
+      <div class="content-card">
+        <h3>⏳ The Impossibility of Recapturing the Past</h3>
+        <p>The novel's central thesis is that the past cannot be recovered. Gatsby's entire existence—his wealth, his parties, his reinvented identity—is a machine designed to retrieve five years ago. Nick's famous closing line places us all in this current: "So we beat on, boats against the current, borne back ceaselessly into the past."</p>
+      </div>
+      <div class="content-card">
+        <h3>🇺🇸 The American Dream's Corruption</h3>
+        <p>Gatsby embodies the self-made American myth: born James Gatz, son of poor farmers, he reinvents himself through criminal enterprise into something magnificent and hollow. Nick's disillusionment extends to the American Dream itself, which he sees as corrupted by money and dishonesty—the dream of happiness replaced by the mere pursuit of wealth.</p>
+      </div>
+      <div class="content-card">
+        <h3>🏚️ Class & Geography</h3>
+        <p>The geography of the novel is moral. West Egg (new money, gaudy) versus East Egg (old money, refined contempt) encodes a class hierarchy that Gatsby can never truly breach. The valley of ashes between them—where Myrtle lives and dies—represents the destruction wrought on ordinary people by the careless rich.</p>
+      </div>
+      <div class="content-card">
+        <h3>🌹 Dream vs. Reality: Daisy</h3>
+        <p>Fitzgerald presents Daisy as shallow and materialistic, making clear that Gatsby is chasing an idealized vision rather than a real person. Gatsby's dream "had gone beyond her, beyond everything." His inability to separate the real Daisy from his imagined Daisy is ultimately fatal—he remains convinced she will choose him even after the confrontation at the Plaza.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="gatsby-characters">
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(227,179,65,0.15);color:#e3b341;">✨</div>
+          <div class="char-name">Jay Gatsby</div>
+          <div class="char-role">Protagonist</div>
+          <div class="char-desc">Born James Gatz, he reinvented himself as a wealthy, charming mystery. His entire identity is constructed around recapturing his lost love for Daisy. His greatness is inseparable from his tragic delusion.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(88,166,255,0.15);color:#58a6ff;">📝</div>
+          <div class="char-name">Nick Carraway</div>
+          <div class="char-role">Narrator</div>
+          <div class="char-desc">A Yale-educated Midwesterner and moral observer. He is simultaneously fascinated and repelled by Gatsby's world. Ultimately the novel is his account of becoming disillusioned with the East Coast and its empty moral landscape.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(248,81,73,0.15);color:#f85149;">💚</div>
+          <div class="char-name">Daisy Buchanan</div>
+          <div class="char-role">Love Interest</div>
+          <div class="char-desc">Nick's cousin and Gatsby's obsession. Beautiful and charming, Fitzgerald portrays her as shallow and ultimately unable to commit to Gatsby. Her voice, Nick notes, is "full of money."</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(188,140,255,0.15);color:#bc8cff;">🥊</div>
+          <div class="char-name">Tom Buchanan</div>
+          <div class="char-role">Antagonist</div>
+          <div class="char-desc">A brutish old-money aristocrat who despises Gatsby's new wealth. Hypocritically outraged by his wife's infidelity while conducting his own affair with Myrtle, he ultimately engineers Gatsby's death.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(57,211,83,0.15);color:#39d353;">🏌️</div>
+          <div class="char-name">Jordan Baker</div>
+          <div class="char-role">Secondary Character</div>
+          <div class="char-desc">A professional golfer and Nick's love interest. Cynical, dishonest, and a product of her privileged world. She serves as Nick's guide into Gatsby's inner circle.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(248,81,73,0.15);color:#f85149;">🔧</div>
+          <div class="char-name">George & Myrtle Wilson</div>
+          <div class="char-role">Valley of Ashes</div>
+          <div class="char-desc">Representatives of the poor ground down by the wealthy. Myrtle is Tom's mistress; her death at Daisy's hands and George's grief-driven revenge claim Gatsby's life.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BORN A CRIME -->
+<div class="book-page" id="page-born-a-crime">
+  <div class="main">
+    <button class="back-btn" onclick="showHome()">← All Books</button>
+    <div class="book-hero">
+      <div class="book-icon" style="background:rgba(57,211,83,0.12); color:#39d353;">🌍</div>
+      <div class="book-meta">
+        <h2>Born a Crime</h2>
+        <div class="author">Trevor Noah · Memoir · 2016</div>
+        <div class="book-tags">
+          <span class="tag" style="color:#39d353;border-color:rgba(57,211,83,0.3)">Apartheid</span>
+          <span class="tag" style="color:#e3b341;border-color:rgba(227,179,65,0.3)">Identity</span>
+          <span class="tag" style="color:#58a6ff;border-color:rgba(88,166,255,0.3)">Resilience</span>
+          <span class="tag" style="color:#f85149;border-color:rgba(248,81,73,0.3)">Family</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'born-a-crime','summary')">Summary</button>
+      <button class="tab-btn" onclick="switchTab(this,'born-a-crime','analysis')">Analysis</button>
+      <button class="tab-btn" onclick="switchTab(this,'born-a-crime','characters')">Characters</button>
+    </div>
+
+    <div class="tab-panel active" id="born-a-crime-summary">
+      <div class="content-card">
+        <h3>🌍 Origins & Apartheid</h3>
+        <p>Trevor Noah was born in 1984 in South Africa to Patricia (Black Xhosa woman) and Robert (white Swiss man) during apartheid—when their relationship was literally criminal. Their mixed-race child had to be hidden in public. Dutch colonizers arrived in the 1600s; apartheid ended in 1994, but its effects persisted throughout Noah's childhood.</p>
+      </div>
+      <div class="content-card">
+        <h3>🗣️ Language as Survival</h3>
+        <p>Patricia ensured Trevor learned multiple languages: Zulu, Tsonga, English, and Afrikaans. In a deeply tribalized, racially segregated society, this linguistic fluency allowed him to move between groups, be accepted by different communities, and avoid violence. Language became his greatest social tool.</p>
+        <div class="callout">Noah often felt defined by what he wasn't—not light enough to be white, not dark enough to be fully accepted as Black.</div>
+      </div>
+      <div class="content-card">
+        <h3>💿 Hustling & Coming of Age</h3>
+        <p>After high school, Trevor built a bootleg CD business, partnered with friend Sizwe from Alexandra (Alex) township, performed as a DJ, dealt in stolen goods, and regularly ran afoul of police. He was arrested multiple times—for shoplifting, suspicion of carrying a weapon, and driving an unregistered vehicle. Patricia paid his legal fees.</p>
+      </div>
+      <div class="content-card">
+        <h3>⚠️ Abel & Domestic Violence</h3>
+        <p>Patricia married Abel, a charming mechanic who became a self-loathing, violent abuser. He regularly beat Patricia. After having sons of his own (Andrew and Isaac), Abel's hostility toward Trevor grew. Patricia helped Trevor move out when she discovered Abel had bought a gun.</p>
+      </div>
+      <div class="content-card">
+        <h3>💔 Climax: The Shooting</h3>
+        <p>Abel shot Patricia in the head as she shielded Andrew and Isaac. Miraculously, the bullet passed through without killing her. Trevor covered her medical bills. Patricia's response was characteristically defiant and faith-driven: she thanked God for protecting her and giving her a son who could afford to help her.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="born-a-crime-analysis">
+      <div class="content-card">
+        <h3>🔭 Hindsight as Narrative Tool</h3>
+        <p>Noah structures the memoir as the adult writer observing his younger self ("Trevor") with warmth and humor. Even when young Trevor lacks self-awareness, adult Noah's keen hindsight makes him a reliable narrator. The distance from South Africa allows him to present extreme poverty, violence, and racism as inconceivable to outside readers while making them human and comprehensible.</p>
+      </div>
+      <div class="content-card">
+        <h3>📖 Historical Context as Frame</h3>
+        <p>Each chapter is preceded by historical context about apartheid, colonial history, and South African culture. This framing device makes individual stories intelligible—without understanding the system, actions would seem inexplicable. Noah also uses these prefatory pages for standalone observations, including his famous meditation on regret: he regrets not things done, but things left undone.</p>
+      </div>
+      <div class="content-card">
+        <h3>😂 Humor as Survival & Craft</h3>
+        <p>Humor is both Noah's survival mechanism and his primary literary tool. He uses comedy to introduce harsh realities gradually, making them more palatable. The structure follows the rhythm of a stand-up set—story, context, punchline, revelation—allowing readers to absorb material that might otherwise be overwhelming.</p>
+      </div>
+      <div class="content-card">
+        <h3>👩‍👦 Patricia as the True Hero</h3>
+        <p>Noah deliberately withholds the full picture of his mother, revealing her character story by story throughout the book rather than in a single chapter. This mirrors how he came to understand her over a lifetime. Patricia's final survival of a gunshot, followed by her refusal to be defined as a victim, represents the memoir's emotional climax and thematic core: resilience through faith and will.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="born-a-crime-characters">
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(57,211,83,0.15);color:#39d353;">🎤</div>
+          <div class="char-name">Trevor Noah</div>
+          <div class="char-role">Author & Subject</div>
+          <div class="char-desc">A mixed-race child who navigated apartheid South Africa using wit, language skills, and his mother's guidance. His adult narrator self observes his younger self with humor and hard-won wisdom.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(227,179,65,0.15);color:#e3b341;">💪</div>
+          <div class="char-name">Patricia Nombuyiselo Noah</div>
+          <div class="char-role">Mother / Central Figure</div>
+          <div class="char-desc">A fiercely independent, deeply religious Xhosa woman who defied apartheid by having Trevor and raised him with education, multiple languages, and unconditional accountability. The memoir's true hero.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(88,166,255,0.15);color:#58a6ff;">🇨🇭</div>
+          <div class="char-name">Robert</div>
+          <div class="char-role">Father</div>
+          <div class="char-desc">A Swiss immigrant who agreed to give Patricia a child during apartheid, knowing the relationship was illegal. A distant but pleasant presence, he opposed segregation and did what he could to undermine it.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(248,81,73,0.15);color:#f85149;">🔧</div>
+          <div class="char-name">Abel</div>
+          <div class="char-role">Stepfather / Antagonist</div>
+          <div class="char-desc">First introduced as a charming mechanic friend, Abel reveals himself to be a violent abuser who beats Patricia and ultimately shoots her. His arc is a deliberate slow reveal that makes his violence both shocking and inevitable.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(57,211,83,0.15);color:#39d353;">🎵</div>
+          <div class="char-name">Sizwe</div>
+          <div class="char-role">Friend & Business Partner</div>
+          <div class="char-desc">From the Alexandra township, Sizwe recognized Trevor's talent as a DJ and helped him build a performing career. Their partnership represents Trevor's ability to bridge different communities.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THE ALCHEMIST -->
+<div class="book-page" id="page-alchemist">
+  <div class="main">
+    <button class="back-btn" onclick="showHome()">← All Books</button>
+    <div class="book-hero">
+      <div class="book-icon" style="background:rgba(188,140,255,0.12); color:#bc8cff;">🏜️</div>
+      <div class="book-meta">
+        <h2>The Alchemist</h2>
+        <div class="author">Paulo Coelho · Novel · 1988</div>
+        <div class="book-tags">
+          <span class="tag" style="color:#bc8cff;border-color:rgba(188,140,255,0.3)">Personal Legend</span>
+          <span class="tag" style="color:#e3b341;border-color:rgba(227,179,65,0.3)">Spiritual Journey</span>
+          <span class="tag" style="color:#39d353;border-color:rgba(57,211,83,0.3)">Fate & Will</span>
+          <span class="tag" style="color:#58a6ff;border-color:rgba(88,166,255,0.3)">Transformation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'alchemist','summary')">Summary</button>
+      <button class="tab-btn" onclick="switchTab(this,'alchemist','analysis')">Analysis</button>
+      <button class="tab-btn" onclick="switchTab(this,'alchemist','characters')">Characters</button>
+    </div>
+
+    <div class="tab-panel active" id="alchemist-summary">
+      <div class="content-card">
+        <h3>🌙 The Dream & Departure</h3>
+        <p>Santiago, an Andalusian shepherd, has a recurring dream of treasure at the Egyptian pyramids. A gypsy fortune-teller and a mysterious old man named Melchizedek—the King of Salem—both urge him to pursue it. Melchizedek convinces Santiago to sell his flock and journey to Tangier, giving him two stones (Urim and Thummim) to help read omens.</p>
+      </div>
+      <div class="content-card">
+        <h3>💎 Tangier & the Crystal Merchant</h3>
+        <p>In Tangier, a thief robs Santiago. Forced to start over, he works for a conservative crystal merchant. Santiago encourages the merchant to take risks with his business; the risks pay off handsomely. In just a year Santiago earns enough to continue his journey—but the merchant himself remains too fearful to pursue his own dream of going to Mecca.</p>
+      </div>
+      <div class="content-card">
+        <h3>🐪 The Caravan & Fatima</h3>
+        <p>Santiago joins a Sahara-crossing caravan, meeting an Englishman studying alchemy. At the oasis of Al-Fayoum—where the caravan shelters from tribal wars—Santiago falls in love with Fatima. He witnesses an omen predicting an attack on the oasis; his warning allows it to defend itself. The 200-year-old alchemist takes notice.</p>
+      </div>
+      <div class="content-card">
+        <h3>⚗️ The Alchemist's Lessons</h3>
+        <p>The alchemist accompanies Santiago toward the pyramids, teaching him to listen to his heart and the Soul of the World. When captured by Arab soldiers, Santiago is challenged to "become the wind" in three days or be killed. He communicates with the wind and sun, creates a sandstorm, and disappears—the soldiers release them in awe.</p>
+        <div class="callout">The alchemist demonstrates the Philosopher's Stone, turning lead to gold, before sending Santiago on alone.</div>
+      </div>
+      <div class="content-card">
+        <h3>🏺 The Treasure's True Location</h3>
+        <p>At the pyramids, Santiago is beaten by thieves who laugh at his dream—one mentions his own dream of treasure buried in an abandoned Spanish church under a sycamore tree. Santiago recognizes the location: it's where he started. He returns to Spain, digs up a chest of jewels under the tree, and plans to reunite with Fatima.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="alchemist-analysis">
+      <div class="content-card">
+        <h3>⭐ The Personal Legend</h3>
+        <p>The novel's central concept is the Personal Legend—one's true purpose or ultimate joy. Coelho argues that children understand their Personal Legend instinctively but lose it as adults impose expectations. The entire novel is a parable about reclaiming it. Every character Santiago meets either embodies the pursuit of their legend (the alchemist) or represents the danger of abandoning it (the crystal merchant).</p>
+      </div>
+      <div class="content-card">
+        <h3>🌍 The Soul of the World</h3>
+        <p>The novel posits a universal language and universal force (the Soul of the World) that connects all things—people, nature, God. Santiago's ability to communicate with wind and sun at the climax literalizes this theme: once he understands oneness with everything, transformation becomes possible. Love is identified as the transformative force within that oneness.</p>
+      </div>
+      <div class="content-card">
+        <h3>🔄 The Journey as the Treasure</h3>
+        <p>The novel's resolution is circular and ironic: the treasure was always where Santiago began. But the point is that the journey itself was necessary—it formed his spiritual treasure. Without undertaking the quest, he could never have found the physical gold. The chest is a symbol; the wisdom is the real reward.</p>
+      </div>
+      <div class="content-card">
+        <h3>📖 Biblical & Mythic Allusions</h3>
+        <p>Melchizedek is drawn directly from Genesis. The Emerald Tablet, Philosopher's Stone, and Elixir of Life are alchemical traditions intertwined with spiritual seeking. Coelho layers multiple faith traditions—Christian, Islamic, universal mysticism—to suggest a single underlying spiritual truth accessible to all.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="alchemist-characters">
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(188,140,255,0.15);color:#bc8cff;">🐑</div>
+          <div class="char-name">Santiago</div>
+          <div class="char-role">Protagonist</div>
+          <div class="char-desc">An Andalusian shepherd who chooses travel over priesthood. Thoughtful, open, and spiritually receptive, he serves as the reader's companion on a journey from material loss to spiritual wealth.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(227,179,65,0.15);color:#e3b341;">👑</div>
+          <div class="char-name">Melchizedek</div>
+          <div class="char-role">The King of Salem</div>
+          <div class="char-desc">A mysterious old man who reveals himself as the King of Salem from Genesis. He introduces Santiago to the concept of Personal Legends and the principle that the universe conspires to help those who pursue their dreams.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(57,211,83,0.15);color:#39d353;">💛</div>
+          <div class="char-name">Fatima</div>
+          <div class="char-role">Love Interest</div>
+          <div class="char-desc">A woman of the desert oasis who loves Santiago but urges him to complete his quest rather than stay with her. She embodies the mature love that supports rather than impedes a person's true purpose.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(88,166,255,0.15);color:#58a6ff;">⚗️</div>
+          <div class="char-name">The Alchemist</div>
+          <div class="char-role">Mentor</div>
+          <div class="char-desc">A 200-year-old master who has achieved the Philosopher's Stone and Elixir of Life. He accompanies Santiago for the most dangerous part of his journey, teaching him about the Soul of the World and the language of the universe.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(248,81,73,0.15);color:#f85149;">💎</div>
+          <div class="char-name">The Crystal Merchant</div>
+          <div class="char-role">Foil / Warning</div>
+          <div class="char-desc">A kind man who employs Santiago in Tangier. He dreams of going to Mecca but is paralyzed by fear of disappointment. He represents all those who sacrifice their Personal Legend for the comfort of daily routine.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MIDSUMMER -->
+<div class="book-page" id="page-midsummer">
+  <div class="main">
+    <button class="back-btn" onclick="showHome()">← All Books</button>
+    <div class="book-hero">
+      <div class="book-icon" style="background:rgba(248,81,73,0.12); color:#f85149;">🌙</div>
+      <div class="book-meta">
+        <h2>A Midsummer Night's Dream</h2>
+        <div class="author">William Shakespeare · Play · c. 1595–1596</div>
+        <div class="book-tags">
+          <span class="tag" style="color:#f85149;border-color:rgba(248,81,73,0.3)">Love & Jealousy</span>
+          <span class="tag" style="color:#bc8cff;border-color:rgba(188,140,255,0.3)">Magic</span>
+          <span class="tag" style="color:#e3b341;border-color:rgba(227,179,65,0.3)">Comedy</span>
+          <span class="tag" style="color:#39d353;border-color:rgba(57,211,83,0.3)">Dream vs. Reality</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'midsummer','summary')">Summary</button>
+      <button class="tab-btn" onclick="switchTab(this,'midsummer','analysis')">Analysis</button>
+      <button class="tab-btn" onclick="switchTab(this,'midsummer','characters')">Characters</button>
+    </div>
+
+    <div class="tab-panel active" id="midsummer-summary">
+      <div class="content-card">
+        <h3>🏛️ Athens & the Law</h3>
+        <p>Theseus, Duke of Athens, prepares to marry Hippolyta. Egeus brings his daughter Hermia to court: she loves Lysander but must marry Demetrius or face a convent or death. Hermia and Lysander plan to elope; they tell Helena, who still loves Demetrius despite being jilted. Helena tells Demetrius, who follows the fleeing lovers into the enchanted forest.</p>
+      </div>
+      <div class="content-card">
+        <h3>🧚 The Fairy Kingdom</h3>
+        <p>The forest is home to Oberon and Titania, fairy king and queen, feuding over an Indian prince-boy. Oberon tasks his mischievous servant Puck with obtaining a love-potion flower. He plans to make Titania fall for a ridiculous creature and orders Puck to use the potion on "an Athenian man" near Helena—but Puck mistakes Lysander for Demetrius.</p>
+      </div>
+      <div class="content-card">
+        <h3>😂 The Chaos</h3>
+        <p>Lysander wakes and falls in love with Helena. Puck also enchants Demetrius, who now also loves Helena. Both men pursue Helena while she thinks they mock her. Hermia is furious and jealous; the two women—childhood friends—become enemies. Demetrius and Lysander nearly duel over Helena. Puck leads them apart through the forest until they fall asleep.</p>
+        <div class="callout">Bottom, the weaver, has his head transformed into a donkey's by Puck. Titania wakes, sees him, and falls besottedly in love.</div>
+      </div>
+      <div class="content-card">
+        <h3>🌅 Resolution at Dawn</h3>
+        <p>Oberon gets the Indian boy, has Puck reverse Lysander's enchantment, and releases Titania. By morning: Lysander loves Hermia again, Demetrius remains enchanted but truly loves Helena, and Egeus accepts Lysander as a match. Theseus and Hippolyta find the sleeping lovers and bring them back for a triple wedding. Bottom and the Mechanicals perform their fumbling "Pyramus and Thisbe." Fairies bless the sleeping newlyweds, and Puck delivers his epilogue.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="midsummer-analysis">
+      <div class="content-card">
+        <h3>💘 The Fickleness of Love</h3>
+        <p>The play raises unsettling questions about romantic love's depth and sincerity. Characters fall in and out of love with startling speed—Demetrius ends the play loving Helena only because of a potion. The ease of these reversals suggests that romantic love is less a profound spiritual bond than a kind of enchantment, susceptible to accident, magic, and the irrational.</p>
+      </div>
+      <div class="content-card">
+        <h3>🔁 Oberon's Jealousy Mirrors Human Pettiness</h3>
+        <p>The fairy king's jealousy over the Indian boy mirrors the petty love-rivalries of the Athenian youth. By having the monarch of the magical world behave exactly like the humans, Shakespeare suggests that emotions like love, jealousy, and the desire for revenge are truly universal—not elevated by rank, species, or enchantment.</p>
+      </div>
+      <div class="content-card">
+        <h3>🎭 The Mechanicals as Meta-Commentary</h3>
+        <p>Bottom and the Mechanicals perform a tragic love story (Pyramus and Thisbe) in the most comical way possible. Shakespeare uses this subplot to parody the tragic genre—including his own Romeo and Juliet—and to suggest that the drama we've been watching is itself as silly and dream-like as their bumbling performance. Puck's closing epilogue reinforces this: the whole play should be treated as a dream.</p>
+      </div>
+      <div class="content-card">
+        <h3>🌙 Dream Logic & Unreality</h3>
+        <p>The forest operates on dream logic—normal rules dissolve, identity is unstable, and nothing should be taken seriously. The resolution comes at dawn, when "the night and its discord" dissolves. Shakespeare suggests that matters of the heart, however intense they feel in the moment, are ultimately as insubstantial and passing as a dream.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="midsummer-characters">
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(248,81,73,0.15);color:#f85149;">💜</div>
+          <div class="char-name">Hermia</div>
+          <div class="char-role">Athenian Lover</div>
+          <div class="char-desc">Defiant of her father's will and fiercely in love with Lysander. Small but fierce, she nearly fights Helena when she believes both men mock her. Her determination to choose her own love drives the initial conflict.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(57,211,83,0.15);color:#39d353;">💚</div>
+          <div class="char-name">Helena</div>
+          <div class="char-role">Athenian Lover</div>
+          <div class="char-desc">Tall, self-deprecating, and desperately in love with Demetrius who jilted her. When suddenly pursued by both men under the enchantment, she is convinced they are cruelly mocking her—never suspecting magic.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(188,140,255,0.15);color:#bc8cff;">🌿</div>
+          <div class="char-name">Oberon</div>
+          <div class="char-role">Fairy King</div>
+          <div class="char-desc">The king of the fairies, proud, powerful, and vengeful toward his queen over the Indian boy. He orchestrates the love-potion chaos—intending a lesson, achieving catastrophe, and ultimately restoring order.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(227,179,65,0.15);color:#e3b341;">🌸</div>
+          <div class="char-name">Titania</div>
+          <div class="char-role">Fairy Queen</div>
+          <div class="char-desc">Regal and willful, she refuses to give up the Indian boy. Under Oberon's enchantment she falls foolishly in love with the ass-headed Bottom—her humiliation is both comic and pointed.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(88,166,255,0.15);color:#58a6ff;">🍀</div>
+          <div class="char-name">Puck (Robin Goodfellow)</div>
+          <div class="char-role">Oberon's Servant / Trickster</div>
+          <div class="char-desc">A mischievous shape-shifting fairy who causes the central chaos by applying the love potion to the wrong Athenian. Delights in human folly. Delivers the closing epilogue asking the audience's forgiveness and urging them to treat the play as a dream.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-avatar" style="background:rgba(248,81,73,0.15);color:#f85149;">🫏</div>
+          <div class="char-name">Nick Bottom</div>
+          <div class="char-role">Weaver / Comic Hero</div>
+          <div class="char-desc">An enthusiastic but talentless weaver who has his head transformed into a donkey's. Blissfully unaware of his absurdity, he happily accepts Titania's adoration. The most content character in the entire play.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showHome() {
+    document.getElementById('home-view').classList.remove('hidden');
+    document.querySelectorAll('.book-page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('.nav-pill').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showBook(id) {
+    document.getElementById('home-view').classList.add('hidden');
+    document.querySelectorAll('.book-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+
+    const pillMap = {
+      'poet-x': 1, 'gatsby': 2, 'born-a-crime': 3, 'alchemist': 4, 'midsummer': 5
+    };
+    const pills = document.querySelectorAll('.nav-pill');
+    pills.forEach(p => p.classList.remove('active'));
+    pills[pillMap[id]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchTab(btn, bookId, tabName) {
+    const page = document.getElementById('page-' + bookId);
+    page.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    page.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(bookId + '-' + tabName).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
